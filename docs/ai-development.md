@@ -181,6 +181,8 @@ Antes de micro-otimizar React:
 
 A geração de PDF já é carregada dinamicamente; preserve essa característica.
 
+As versões de segurança selecionadas são TanStack Start 1.168.60, Router 1.170.41 e Router Plugin 1.168.42; preserve a compatibilidade entre elas.
+
 ## 10. Política de frontend
 
 Estado padrão: **congelado**.

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   ANO_REFERENCIA,
   PARAMETROS_FUNDEB,
+  VAAF_NACIONAL_2026,
   anoBaseDoPrograma,
   anoCensoQueComputaraMatricula,
   arredondarMoeda,
@@ -17,6 +18,11 @@ import {
 } from "../src/lib/fnde.ts";
 
 test("ano de referência corrente é 2026", () => assert.equal(ANO_REFERENCIA, 2026));
+
+test("VAAF inicial exportado usa o snapshot oficial 2026", () => {
+  assert.equal(VAAF_NACIONAL_2026, 6030.44);
+  assert.equal(VAAF_NACIONAL_2026, PARAMETROS_FUNDEB[2026].vaafMin);
+});
 
 test("Dia Nacional do Censo 2025 é 28/05", () =>
   assert.equal(diaNacionalCenso(2025), "2025-05-28"));

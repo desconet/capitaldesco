@@ -79,7 +79,11 @@ export const PARAMETROS_FUNDEB: Readonly<Record<number, ParametrosFundeb>> = {
   },
 } as const;
 
-export const VAAF_NACIONAL_2026 = PARAMETROS_FUNDEB[2026]!.vaafMin;
+const parametrosReferencia = PARAMETROS_FUNDEB[ANO_REFERENCIA];
+if (!parametrosReferencia) {
+  throw new RangeError(`Não há parâmetros oficiais cadastrados para o Fundeb ${ANO_REFERENCIA}.`);
+}
+export const VAAF_NACIONAL_2026 = parametrosReferencia.vaafMin;
 function parseDataIso(data: string): { ano: number; mes: number; dia: number } | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data);
   if (!match) return null;

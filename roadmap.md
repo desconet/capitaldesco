@@ -13,3 +13,5 @@
 - [x] Atualizar validações, resultados e PDF com as novas regras
 
 - [x] Personalizar o título do PDF por programa e incluir a logo da Capital Consultoria
+- [x] Validar a recuperação da compilação e a compatibilidade das dependências
+- [x] Reunir código, documentação e testes do projeto em um único download ZIP
