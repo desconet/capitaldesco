@@ -84,7 +84,7 @@ Deve concentrar funções determinísticas:
 
 A matemática financeira usa valores publicados em centavos e deve continuar determinística.
 
-### `src/routes/index.tsx` — interface/orquestração
+### `src/App.tsx` — interface/orquestração
 
 Responsabilidades:
 
