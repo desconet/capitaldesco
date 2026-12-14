@@ -21,9 +21,12 @@ async function carregarBase(prefixo: string): Promise<Record<string, RegistroEsc
   const emCache = cacheBases.get(prefixo);
   if (emCache) return emCache;
 
-  const carregamento = fetch(`/data/escolas-inep/${encodeURIComponent(prefixo)}.json`, {
-    cache: "force-cache",
-  })
+  const carregamento = fetch(
+    `${import.meta.env?.BASE_URL ?? "/"}data/escolas-inep/${encodeURIComponent(prefixo)}.json`,
+    {
+      cache: "force-cache",
+    },
+  )
     .then(async (resposta) => {
       if (!resposta.ok) {
         throw new Error("A base oficial de escolas está indisponível no momento.");
