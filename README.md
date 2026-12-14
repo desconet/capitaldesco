@@ -2,7 +2,7 @@
 
 Aplicação web para simular repasses do FNDE em **Novas Turmas** e **Novos Estabelecimentos**, com parâmetros Fundeb versionados, período elegível, validações e exportação em PDF.
 
-**Aplicação publicada:** https://capitaldesco.lovable.app
+**Aplicação publicada:** https://desconet.github.io/capitaldesco/ (GitHub Pages)
 
 > O README original reproduzia o prompt usado para gerar a primeira versão no Lovable. Esse prompt é histórico, não uma especificação normativa. Para cálculo, a fonte de verdade é a documentação oficial do FNDE/Fundeb, complementada por casos reais e testes automatizados.
 
@@ -17,8 +17,7 @@ Aplicação web para simular repasses do FNDE em **Novas Turmas** e **Novos Esta
 
 ## Stack
 
-- TanStack Start
-- React 19
+- React 19 (SPA estática, sem servidor)
 - TypeScript
 - Vite
 - Tailwind CSS
@@ -34,8 +33,8 @@ src/
     fnde.ts              # motor de domínio e snapshots Fundeb suportados
     ibge.ts              # estados/municípios, com cache em memória
     escola.functions.ts  # consulta local da base INEP
-  routes/
-    index.tsx             # interface e orquestração
+  App.tsx                 # interface e orquestração
+  main.tsx                # ponto de entrada React
 
 tests/
   fnde.test.ts            # regras, limites e golden cases do FNDE
@@ -106,16 +105,18 @@ O repositório foi preparado para trabalho AI-first. Um agente novo deve começa
 
 A regra é simples: **não inventar regra de negócio para fazer código ou teste passar**.
 
-## Git, Lovable e deploy
+## Deploy (GitHub Pages)
 
-O upstream `desconet/capitaldesco` é o repositório conectado ao Lovable.
+O site é 100% estático (HTML/JS/CSS + `public/data`), sem dependência do Lovable.
 
-- desenvolvimento/revisão pode acontecer em fork e feature branch;
-- o fork não é produção;
-- mudanças aprovadas chegam ao upstream por Pull Request;
-- não faça force-push nem reescreva histórico já sincronizado com o Lovable;
-- antes de abrir/atualizar PR, confirme que o branch está baseado no `main` atual do upstream;
-- merge só depois de todos os gates verdes e revisão do diff.
+- O workflow `.github/workflows/deploy-pages.yml` publica automaticamente a cada push no `main`.
+- Pré-requisito (uma vez): em **Settings → Pages**, escolha **Source: GitHub Actions**.
+- O build usa `BASE_PATH=/capitaldesco/`. Para domínio próprio, troque para `/`.
+- Build local equivalente: `BASE_PATH=/capitaldesco/ bun run build` (saída em `dist/`).
+- **Vercel:** importe o repositório em vercel.com/new. O `vercel.json` já define build (`bun run build`), saída (`dist`) e base `/`; nenhuma configuração extra é necessária.
+- Também funciona em Netlify ou Cloudflare Pages: comando `bun run build`, pasta `dist`.
+
+**Logo do PDF:** `public/capital-consultoria-logo.jpg`. Se o arquivo faltar, o PDF é gerado normalmente, apenas sem a logo.
 
 ## Atualização de parâmetros
 

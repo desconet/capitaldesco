@@ -1,10 +1,8 @@
-/* eslint-disable prettier/prettier -- preserve Lovable-generated route formatting; avoid a whole-file cosmetic diff */
-import { createFileRoute } from "@tanstack/react-router";
+/* eslint-disable prettier/prettier -- preserve original formatting; avoid a whole-file cosmetic diff */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertCircle, Building2, CheckCircle2, FileDown, Info, Loader2, Plus, RefreshCw, Search, School, Trash2 } from "lucide-react";
 
 import pdfFontUrl from "@/assets/DejaVuSans.ttf?url";
-import capitalLogo from "@/assets/capital-consultoria-logo.jpg.asset.json";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -15,17 +13,7 @@ import {
 } from "@/lib/fnde";
 import { buscarMunicipios, buscarUfs, type Municipio, type Uf } from "@/lib/ibge";
 
-export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "Calculadora de Repasse FNDE — Turmas e Estabelecimentos" },
-    { name: "description", content: "Simule repasses do Fundeb para novas turmas e novos estabelecimentos, com VAAF oficial e relatório PDF." },
-    { property: "og:title", content: "Calculadora de Repasse FNDE — Turmas e Estabelecimentos" },
-    { property: "og:description", content: "Calculadora do Fundeb com municípios do Brasil, valores oficiais e relatório detalhado." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: Index,
-});
+export default Index;
 
 type Modo = "turmas" | "estabelecimentos";
 interface Turma { id: number; etapa: Etapa; turno: Turno; dataInicio: string; regular: boolean; especial: boolean; alunosRegulares: number; alunosEspeciais: number }
@@ -180,7 +168,7 @@ function Index() {
 
       let logo: ArrayBuffer | null = null;
       try {
-        const respostaLogo = await fetch(capitalLogo.url);
+        const respostaLogo = await fetch(`${import.meta.env.BASE_URL}capital-consultoria-logo.jpg`);
         if (respostaLogo.ok) logo = await respostaLogo.arrayBuffer();
       } catch {
         logo = null;
@@ -207,7 +195,7 @@ function Index() {
 
       if (logo) {
         try {
-          doc.addImage(new Uint8Array(logo), "JPEG", 12, 8, 52, 16.6);
+          doc.addImage(new Uint8Array(logo), "JPEG", 12, 12, 52, 9);
         } catch {
           doc.setTextColor(28, 75, 145);
           doc.setFontSize(10);

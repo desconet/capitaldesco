@@ -1,12 +1,3 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> The upstream project `desconet/capitaldesco` is connected to Lovable.
-> Never rewrite published upstream history: no force-push and no rebase/amend/squash
-> of commits already synchronized there.
->
-> Work should normally happen in a feature branch or fork, pass all quality gates,
-> and reach upstream through a reviewed pull request. A fork is not production.
-<!-- LOVABLE:END -->
 
 # AGENTS.md
 
@@ -113,7 +104,7 @@ Performance improvements must preserve numerical correctness.
 - `src/lib/fnde.ts`: deterministic FNDE domain logic + supported Fundeb snapshots.
 - `src/lib/ibge.ts`: locality lookup and cache.
 - `src/lib/escola.functions.ts`: INEP school lookup.
-- `src/routes/index.tsx`: form state, orchestration, rendering and PDF.
+- `src/App.tsx`: form state, orchestration, rendering and PDF.
 - `tests/fnde.test.ts`: domain regression/golden suite.
 - `tests/ibge.test.ts`: locality integration behavior with mocked network.
 - `docs/fnde-calculation.md`: human-readable calculation specification.
@@ -121,10 +112,10 @@ Performance improvements must preserve numerical correctness.
 
 If a new rule can be tested without React, keep it out of the route component.
 
-## 8. Git and Lovable safety
+## 8. Git safety
 
 - Never push experimental changes to upstream `main`.
-- Never force-push Lovable-connected published history.
+- Never force-push published history on `main`.
 - Prefer fork/feature branch → quality gates → PR → review → merge.
 - Before PR/merge, compare against current upstream `main`.
 - If upstream changed concurrently, reconcile first; do not overwrite it.
@@ -151,7 +142,7 @@ Ask for human/product input when:
 - a change would materially redesign the interface;
 - historical data would need reinterpretation/deletion;
 - a known regulatory exception needs input the UI does not collect;
-- production/Lovable behavior cannot be safely verified;
+- production behavior cannot be safely verified;
 - upstream changes conflict with calculation code.
 
 Do not use uncertainty as permission to invent a rule.
