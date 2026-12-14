@@ -113,9 +113,10 @@ O site é 100% estático (HTML/JS/CSS + `public/data`), sem dependência do Lova
 - Pré-requisito (uma vez): em **Settings → Pages**, escolha **Source: GitHub Actions**.
 - O build usa `BASE_PATH=/capitaldesco/`. Para domínio próprio, troque para `/`.
 - Build local equivalente: `BASE_PATH=/capitaldesco/ bun run build` (saída em `dist/`).
-- Também funciona em Vercel, Netlify ou Cloudflare Pages: comando `bun run build`, pasta `dist`.
+- **Vercel:** importe o repositório em vercel.com/new. O `vercel.json` já define build (`bun run build`), saída (`dist`) e base `/`; nenhuma configuração extra é necessária.
+- Também funciona em Netlify ou Cloudflare Pages: comando `bun run build`, pasta `dist`.
 
-**Logo do PDF:** coloque o arquivo em `public/capital-consultoria-logo.jpg`. Sem ele, o PDF é gerado normalmente, apenas sem a logo.
+**Logo do PDF:** `public/capital-consultoria-logo.jpg`. Se o arquivo faltar, o PDF é gerado normalmente, apenas sem a logo.
 
 ## Atualização de parâmetros
 

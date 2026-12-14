@@ -195,7 +195,7 @@ function Index() {
 
       if (logo) {
         try {
-          doc.addImage(new Uint8Array(logo), "JPEG", 12, 8, 52, 16.6);
+          doc.addImage(new Uint8Array(logo), "JPEG", 12, 12, 52, 9);
         } catch {
           doc.setTextColor(28, 75, 145);
           doc.setFontSize(10);
