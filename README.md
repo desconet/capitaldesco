@@ -109,7 +109,8 @@ A regra é simples: **não inventar regra de negócio para fazer código ou test
 
 O site é 100% estático (HTML/JS/CSS + `public/data`), sem dependência do Lovable.
 
-- O workflow `.github/workflows/deploy-pages.yml` publica automaticamente a cada push no `main`.
+- Hospedagem principal: Vercel (deploy automático a cada push no `main`).
+- GitHub Pages (opcional): o workflow `.github/workflows/deploy-pages.yml` roda manualmente em Actions.
 - Pré-requisito (uma vez): em **Settings → Pages**, escolha **Source: GitHub Actions**.
 - O build usa `BASE_PATH=/capitaldesco/`. Para domínio próprio, troque para `/`.
 - Build local equivalente: `BASE_PATH=/capitaldesco/ bun run build` (saída em `dist/`).

@@ -1,12 +1,11 @@
 name: deploy-pages
 
-# Publica o site no GitHub Pages a cada push no main.
+# Publica o site no GitHub Pages (opcional; a hospedagem principal é a Vercel).
+# Execução manual em Actions → deploy-pages → Run workflow.
 # Pré-requisito (uma vez): Settings → Pages → Source: "GitHub Actions".
+# Para publicar a cada push, adicione de volta o gatilho "push: branches: [main]".
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
